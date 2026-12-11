@@ -1,0 +1,25 @@
+{
+  "model": "course.learner_45.case_selection_model",
+  "model_description": "Gives each Lakeview examination group case a yes-or-no score, a relative risk indicator used for training, from twelve values on the case's return; the score is never a finding about a taxpayer.",
+  "aliases": {
+    "champion": "1"
+  },
+  "versions": [
+    {
+      "version": "1",
+      "run_id": "af8d71da5070456798135382bafce8f8",
+      "description": "A logistic regression (scikit-learn pipeline with standard scaling) trained on the course's training table, course.returns.model_train, with week 4's twelve features (filing_status, wages_amt, taxable_interest_amt, other_income_amt, total_income, agi_amt, deduction_amt, deduction_missing, total_tax_amt, withholding_amt, tax_to_agi, deduction_to_agi); this is the last good version to return to if a new version is rolled back."
+    },
+    {
+      "version": "2",
+      "run_id": "13a2cc1ce39e4a969cf0cebde92d48ca",
+      "description": "Version 2 is not in use. It missed 5 returns with an empty deduction line that version 1 selected. champion is back on version 1."
+    },
+    {
+      "version": "3",
+      "run_id": "f4c68231456644898838679fbff64499",
+      "description": "Rolled back to version 1: the Lakeview case review team's message shows this candidate, trained without the other income field (other_income_amt, line 8), selected only 8 of 15 reviewed returns with a tax change versus 14 for version 1; it missed CS-2026-0412, CS-2026-0419, CS-2026-0423, CS-2026-0431, CS-2026-0436 and CS-2026-0440, each reporting other income above $15,000."
+    }
+  ],
+  "read_at": "2026-12-11T16:04:18+00:00"
+}

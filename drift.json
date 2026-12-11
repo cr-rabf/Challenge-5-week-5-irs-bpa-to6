@@ -1,0 +1,7 @@
+{
+  "feature": "other_income_amt",
+  "training_average": 7584.05,
+  "batch_average": 14959.356,
+  "action": "retrain",
+  "reason": "other_income_amt's batch average (14959.356) is almost double its training average (7584.05), so version 1 is scoring inputs unlike its training data; keep version 1 as champion until a version trained on the later season's returns is checked against it, and watch agi_amt and total_income, which rose with it, and whether other_income_amt starts deciding the score on its own."
+}
