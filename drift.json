@@ -3,5 +3,5 @@
   "training_average": 7584.05,
   "batch_average": 14959.356,
   "action": "retrain",
-  "reason": "other_income_amt's batch average (14959.356) is almost double its training average (7584.05), so version 1 is scoring inputs unlike its training data; keep version 1 as champion until a version trained on the later season's returns is checked against it, and watch agi_amt and total_income, which rose with it, and whether other_income_amt starts deciding the score on its own."
+  "reason": "Retrain: the comparison supports retraining version 1 on the later season's returns, because other_income_amt's batch average (14959.356) is almost double its training average (7584.05), the largest move of any feature (share of change 0.9725), and version 1 depends on that field (the candidate trained without it missed 6 of 15 reviewed cases). Keep version 1 as champion until the retrained version is checked against it; next, watch agi_amt and total_income, which rose with it, and whether other_income_amt starts deciding the score on its own."
 }
